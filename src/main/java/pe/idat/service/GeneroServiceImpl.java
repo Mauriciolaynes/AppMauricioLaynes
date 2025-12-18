@@ -28,6 +28,14 @@ public class GeneroServiceImpl implements GeneroService {
     @Override
     @Transactional
     public void delete(Integer genero_id) {
+        // Verificar si el género está siendo usado por alguna película
+        Genero genero = repository.findById(genero_id).orElse(null);
+
+        if (genero != null && genero.getPeliculas() != null && !genero.getPeliculas().isEmpty()) {
+            throw new RuntimeException(
+                    "No se puede eliminar el género porque hay películas asociadas. Por favor, elimina o reasigna las películas primero.");
+        }
+
         repository.deleteById(genero_id);
     }
 

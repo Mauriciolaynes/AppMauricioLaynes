@@ -1,24 +1,185 @@
-/* borrar-styles.css */
-.alert-box {
-    background-color: #fff3cd;
-    color: #856404;
-    border: 1px solid #ffeeba;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
+/* =========================================
+   BORRAR-STYLES.CSS - Página de Confirmación de Borrado
+   ========================================= */
+
+/* Contenedor principal de confirmación */
+.delete-confirmation {
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: center;
 }
 
+/* Icono de advertencia */
 .warning-icon {
-    font-size: 3em;
-    color: #dc3545;
-    margin-bottom: 10px;
+    font-size: 5rem;
+    color: var(--danger-color);
+    margin-bottom: 20px;
+    animation: warningPulse 2s ease-in-out infinite;
 }
 
+@keyframes warningPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Caja de alerta mejorada */
+.alert-box {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffe8a5 100%);
+    color: #856404;
+    border: 2px solid #ffd93d;
+    padding: 25px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.alert-box::before {
+    content: '⚠️';
+    font-size: 3rem;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    opacity: 0.1;
+}
+
+.alert-box h3 {
+    margin-top: 0;
+    color: #856404;
+    font-size: 1.5rem;
+}
+
+.alert-box p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+    color: #856404;
+}
+
+/* Información del elemento a borrar */
 .info-to-delete {
-    background: #fff;
-    padding: 15px;
-    border-radius: 5px;
-    margin: 20px 0;
-    border-left: 5px solid #dc3545;
+    background: white;
+    padding: 25px;
+    border-radius: var(--radius-lg);
+    margin: 25px 0;
+    border-left: 5px solid var(--danger-color);
     text-align: left;
+    box-shadow: var(--shadow-md);
+}
+
+.info-to-delete h4 {
+    margin-top: 0;
+    color: var(--gray-900);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item strong {
+    color: var(--gray-700);
+    font-weight: 600;
+}
+
+.info-item span {
+    color: var(--gray-900);
+}
+
+/* Inputs readonly en página de borrar */
+.info-to-delete input[readonly] {
+    background-color: var(--gray-50);
+    border-color: var(--gray-300);
+    margin-bottom: 15px;
+}
+
+/* Mensaje de confirmación */
+.confirmation-message {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin: 30px 0;
+    padding: 20px;
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+    border: 2px dashed var(--danger-color);
+}
+
+/* Botones de acción */
+.delete-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.delete-actions button {
+    min-width: 150px;
+}
+
+/* Botón de confirmar borrado (ya viene con .btn-danger de base.css) */
+button[type="submit"] {
+    position: relative;
+}
+
+/* Animación de entrada */
+.delete-confirmation {
+    animation: fadeInScale 0.5s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .warning-icon {
+        font-size: 3.5rem;
+    }
+
+    .alert-box {
+        padding: 20px;
+    }
+
+    .info-to-delete {
+        padding: 20px;
+    }
+
+    .delete-actions {
+        flex-direction: column;
+    }
+
+    .delete-actions button {
+        width: 100%;
+    }
+
+    .confirmation-message {
+        font-size: 1rem;
+        padding: 15px;
+    }
 }

@@ -63,9 +63,16 @@ public class GeneroController {
     }
 
     @PostMapping("/borrar/{genero_id}")
-    public String borrarGenero(@PathVariable Integer genero_id) {
-        generoService.delete(genero_id);
-        return "redirect:/genero/listado";
+    public String borrarGenero(@PathVariable Integer genero_id, Model model) {
+        try {
+            generoService.delete(genero_id);
+            return "redirect:/genero/listado";
+        } catch (Exception e) {
+            // Si hay error, mostrar página de error con mensaje amigable
+            model.addAttribute("errorTipo", "Género");
+            model.addAttribute("errorMensaje", e.getMessage());
+            return "Error";
+        }
     }
 
     @GetMapping("/detalle/{genero_id}")

@@ -28,6 +28,15 @@ public class PosterServiceImpl implements PosterService {
     @Override
     @Transactional
     public void delete(Integer poster_id) {
+        // Verificar si el póster está siendo usado por alguna película
+        Poster poster = repository.findById(poster_id).orElse(null);
+
+        if (poster != null && poster.getPelicula() != null) {
+            throw new RuntimeException("No se puede eliminar el póster porque está siendo usado por la película: "
+                    + poster.getPelicula().getTitulo()
+                    + ". Por favor, elimina la película primero o asígnale otro póster.");
+        }
+
         repository.deleteById(poster_id);
     }
 

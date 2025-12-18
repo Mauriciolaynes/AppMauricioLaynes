@@ -43,7 +43,7 @@
             <br><br>
             
             <button type="submit">Guardar</button>
-            <button type="button" onclick="location.href='/pelicula/listado'">Cancelar</button>
+            <button type="button" onclick="location.href='${pageContext.request.contextPath}/pelicula/listado'">Cancelar</button>
             
         </form:form>
     </div>

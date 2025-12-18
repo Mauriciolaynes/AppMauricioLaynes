@@ -56,7 +56,8 @@ public class PosterController {
     }
 
     @PostMapping("/editar/{poster_id}")
-    public String editar_POST(@PathVariable Integer poster_id, @RequestParam("picture") MultipartFile picture) throws IOException {
+    public String editar_POST(@PathVariable Integer poster_id, @RequestParam("picture") MultipartFile picture)
+            throws IOException {
         if (!picture.isEmpty()) {
             Poster poster = new Poster();
             poster.setPoster_id(poster_id);
@@ -75,9 +76,16 @@ public class PosterController {
     }
 
     @PostMapping("/borrar/{poster_id}")
-    public String borrar_POST(@PathVariable Integer poster_id) {
-        posterService.delete(poster_id);
-        return "redirect:/poster/listado";
+    public String borrar_POST(@PathVariable Integer poster_id, Model model) {
+        try {
+            posterService.delete(poster_id);
+            return "redirect:/poster/listado";
+        } catch (Exception e) {
+            // Si hay error, mostrar página de error con mensaje amigable
+            model.addAttribute("errorTipo", "Póster");
+            model.addAttribute("errorMensaje", e.getMessage());
+            return "Error";
+        }
     }
 
     @GetMapping("/detalle/{poster_id}")

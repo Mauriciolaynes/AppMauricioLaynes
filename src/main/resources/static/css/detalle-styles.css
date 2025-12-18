@@ -1,11 +1,39 @@
-/* detalle-styles.css */
+/* =========================================
+   DETALLE-STYLES.CSS - Vista de Detalles
+   ========================================= */
+
+/* Contenedor principal de detalles */
+.detalle-container {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* Card de detalle con layout flex */
 .detalle-card {
     display: flex;
     flex-wrap: wrap;
-    gap: 30px;
+    gap: 40px;
     align-items: flex-start;
+    background: white;
+    padding: 40px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    animation: detailSlideIn 0.6s ease-out;
 }
 
+@keyframes detailSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sección de imagen */
 .detalle-imagen {
     flex: 1;
     min-width: 300px;
@@ -14,30 +42,205 @@
 
 .detalle-imagen img {
     max-width: 100%;
-    border-radius: 10px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    transition: transform var(--transition-slow);
 }
 
+.detalle-imagen img:hover {
+    transform: scale(1.05);
+}
+
+/* Badge de categoría/género */
+.categoria-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--primary-gradient);
+    color: white;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 15px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Sección de información */
 .detalle-info {
     flex: 2;
     min-width: 300px;
     text-align: left;
 }
 
+.detalle-info h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.detalle-info h3 {
+    font-size: 1.2rem;
+    color: var(--gray-600);
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+/* Items de información */
+.info-grid {
+    display: grid;
+    gap: 20px;
+    margin-top: 30px;
+}
+
 .info-item {
-    margin-bottom: 15px;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 10px;
+    padding: 20px;
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary-color);
+    transition: all var(--transition-base);
+}
+
+.info-item:hover {
+    background: white;
+    box-shadow: var(--shadow-md);
+    transform: translateX(5px);
 }
 
 .info-item strong {
-    color: #007bff;
     display: block;
-    margin-bottom: 5px;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
 }
 
+.info-item span {
+    display: block;
+    color: var(--gray-900);
+    font-size: 1.1rem;
+}
+
+/* Rating IMDB especial */
 .imdb-score {
-    font-size: 1.5em;
-    color: #f39c12;
-    font-weight: bold;
-}   
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--warning-color);
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #fff7e6 0%, #ffe8a5 100%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-top: 20px;
+}
+
+.imdb-score::before {
+    content: '⭐';
+    font-size: 2.5rem;
+}
+
+.imdb-score::after {
+    content: '/10';
+    font-size: 1.2rem;
+    color: var(--gray-600);
+    font-weight: 400;
+}
+
+/* Descripción */
+.descripcion {
+    margin-top: 30px;
+    padding: 25px;
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--gray-200);
+    line-height: 1.8;
+    color: var(--gray-700);
+    font-size: 1.05rem;
+}
+
+.descripcion h4 {
+    color: var(--gray-900);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* Botones de acción */
+.detalle-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.detalle-actions .btn {
+    min-width: 140px;
+}
+
+/* Metadata adicional */
+.metadata {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--gray-200);
+}
+
+.metadata-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-600);
+    font-size: 0.95rem;
+}
+
+.metadata-item strong {
+    color: var(--gray-900);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .detalle-card {
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .detalle-imagen,
+    .detalle-info {
+        min-width: 100%;
+    }
+
+    .detalle-info h2 {
+        font-size: 2rem;
+    }
+
+    .imdb-score {
+        font-size: 1.5rem;
+        padding: 12px 20px;
+    }
+
+    .imdb-score::before {
+        font-size: 2rem;
+    }
+
+    .detalle-actions {
+        flex-direction: column;
+    }
+
+    .detalle-actions .btn {
+        width: 100%;
+    }
+
+    .metadata {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -17,24 +16,24 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="peliculas")
+@Table(name = "peliculas")
 public class Pelicula implements Serializable {
-    
-    private static final long serialVersionUID=1L;
-    
+
+    private static final long serialVersionUID = 1L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer pelicula_id;
-    
-    @Column(unique=true, nullable=false)
+
+    @Column(unique = true, nullable = false)
     private String titulo;
-    
+
     @Column
     private String año;
-    
+
     @Column
     private String descripcion;
-    
+
     @Column
     private Double imdb;
 
@@ -50,8 +49,10 @@ public class Pelicula implements Serializable {
     // 2. Relación UNO a UNO con Poster
     // (Una película tiene un poster específico)
     // Crea la columna 'poster_id' (Foreign Key) en la tabla 'peliculas'
+    // IMPORTANTE: nullable = true permite que una película NO tenga póster
+    // o que el póster se desasocie antes de eliminar la película
     @OneToOne
-    @JoinColumn(name = "poster_id", referencedColumnName = "poster_id")
+    @JoinColumn(name = "poster_id", referencedColumnName = "poster_id", nullable = true)
     private Poster poster;
 
     // 3. Relación MUCHOS a MUCHOS con Usuario (Lado Inverso)
@@ -60,10 +61,10 @@ public class Pelicula implements Serializable {
     @ManyToMany(mappedBy = "peliculasVistas")
     private Set<Usuario> usuarios = new HashSet<>();
 
-    
     // --- CONSTRUCTORES ---
 
-    public Pelicula() {}
+    public Pelicula() {
+    }
 
     public Pelicula(Integer pelicula_id, String titulo, String año, String descripcion, Double imdb) {
         this.pelicula_id = pelicula_id;
@@ -74,7 +75,7 @@ public class Pelicula implements Serializable {
     }
 
     // --- GETTERS Y SETTERS ---
-    
+
     public Integer getPelicula_id() {
         return pelicula_id;
     }
